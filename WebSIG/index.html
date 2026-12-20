@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Produksi Padi Jawa Tengah 2025</title>
+<meta name="description" content="Proyek SIG: sebaran luas panen, produksi, dan produktivitas padi di 35 kabupaten/kota Jawa Tengah tahun 2025, dibuat dengan QGIS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F1;--ink:#17261B;--muted:#56685A;--green:#1F5A32;--mid:#6FA47A;--light:#C3DAC6;--gold:#C9A227;--line:#D3DDD1;--hi:#E6EEE3}
+@media (prefers-color-scheme:dark){:root{--bg:#101A13;--ink:#E6EEE7;--muted:#9DB0A1;--green:#86CB95;--mid:#4F8D5E;--light:#2C4733;--gold:#D9B84A;--line:#27382C;--hi:#18271D}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;max-width:16ch}
+h2{font-size:1.7rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:500}
+p{max-width:68ch;margin:0 0 1em}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;overflow-x:auto}
+.brand{font:700 1.05rem Bitter,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap;padding:14px 0}
+nav{display:flex;gap:4px}
+nav a{padding:16px 12px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;font-weight:600}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-color:var(--green)}
+.page{padding:44px 0 64px}
+.page[hidden]{display:none}
+.lead{font-size:1.15rem;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--green);color:var(--green);background:transparent;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.fill{background:var(--green);color:var(--bg)}
+.code-bars{display:flex;align-items:flex-end;gap:3px;height:190px;margin:44px 0 8px;border-bottom:2px solid var(--ink)}
+.code-bars i{flex:1;background:var(--light);min-width:3px}
+.code-bars i.t5{background:var(--green)}
+.code-bars i.m{background:var(--mid)}
+.code-bars i.k{background:var(--gold)}
+.cap{font-size:.88rem;color:var(--muted);max-width:none}
+.key{display:inline-block;width:11px;height:11px;margin:0 5px 0 14px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:8px}}
+ol.steps{padding-left:1.2em;max-width:68ch}
+ol.steps li{margin-bottom:.7em}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;max-width:68ch}
+dt{font-weight:600}dd{margin:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+input,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--hi);color:var(--ink)}
+input{flex:1;min-width:200px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+th{background:var(--hi);cursor:pointer;white-space:nowrap;user-select:none;position:sticky;top:0}
+th[aria-sort] ::after{content:""}
+th.s::after{content:" ▼"}th.s.a::after{content:" ▲"}
+tbody tr:hover{background:var(--hi)}
+tfoot td{font-weight:600;background:var(--hi)}
+.top{margin:36px 0}
+.row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:5px 0;font-size:.95rem}
+.row b{display:block;height:20px;background:var(--light)}
+.row.t5 b{background:var(--green)}
+.row span:last-child{text-align:right}
+.map{width:100%;height:68vh;min-height:420px;border:1px solid var(--line);background:var(--hi)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+summary{font-weight:600;cursor:pointer}
+code{background:var(--hi);padding:1px 6px;border-radius:3px;font-size:.9em}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#beranda">Padi Jawa Tengah 2025</a>
+  <nav aria-label="Menu utama">
+    <a href="#beranda">Beranda</a><a href="#tentang">Tentang Proyek</a><a href="#data">Data</a><a href="#peta">Peta Digital</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="page" id="beranda"><div class="wrap">
+  <h1>Di mana padi Jawa Tengah paling banyak dihasilkan?</h1>
+  <p class="lead">Pada 2025, 35 kabupaten/kota di Jawa Tengah menghasilkan <strong id="hProd"></strong> ton padi dari <strong id="hLuas"></strong> hektar luas panen, dengan produktivitas rata-rata 55,55 kuintal per hektar. Lima kabupaten teratas menyumbang <strong id="hTop"></strong> dari seluruhnya.</p>
+  <div class="code-bars" id="bars" role="img" aria-label="Diagram batang produksi padi 35 kabupaten/kota, diurutkan dari tertinggi"></div>
+  <p class="cap">Tiap batang adalah satu wilayah, diurutkan dari produksi tertinggi (kiri) ke terendah (kanan).
+    <span class="key" style="background:var(--green)"></span>5 besar
+    <span class="key" style="background:var(--mid)"></span>peringkat 6 sampai 15
+    <span class="key" style="background:var(--light)"></span>kabupaten lainnya
+    <span class="key" style="background:var(--gold)"></span>kota</p>
+  <div class="btns"><a class="btn fill" href="#peta">Buka peta digital</a><a class="btn" href="#data">Lihat data lengkap</a></div>
+</div></section>
+
+<section class="page" id="tentang" hidden><div class="wrap">
+  <h2>Tentang proyek</h2>
+  <p>Data produksi padi biasanya dibaca dari tabel. Dengan 35 baris, sulit melihat sentra produksinya dan wilayah mana yang berdekatan. Proyek ini memetakan luas panen, produksi, dan produktivitas padi per kabupaten/kota di Jawa Tengah supaya polanya bisa dilihat sekilas.</p>
+  <div class="cols">
+    <div>
+      <h3>Alur pengerjaan</h3>
+      <ol class="steps">
+        <li>Memuat batas kabupaten/kota se-Indonesia ke QGIS, lalu memfilternya dengan <code>"WADMPR" = 'Jawa Tengah'</code> sehingga tersisa 35 wilayah.</li>
+        <li>Menyusun data BPS menjadi CSV dengan nama wilayah yang sama persis dengan kolom <code>WADMKK</code>.</li>
+        <li>Menggabungkan CSV ke peta (join) lewat kolom <code>WADMKK</code>.</li>
+        <li>Mewarnai peta dengan simbologi Graduated, metode Natural Breaks (Jenks), 5 kelas.</li>
+        <li>Mengekspor peta ke web dengan plugin qgis2web.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Rumus yang dipakai</h3>
+      <dl>
+        <dt>Produktivitas</dt><dd>(produksi ÷ luas panen) × 10, dalam kuintal per hektar</dd>
+        <dt>Porsi produksi</dt><dd>produksi wilayah ÷ total provinsi × 100%</dd>
+        <dt>Selang kelas</dt><dd>(nilai maks − nilai min) ÷ jumlah kelas</dd>
+      </dl>
+      <h3 style="margin-top:1.4em">Sumber data</h3>
+      <dl>
+        <dt>Batas wilayah</dt><dd>LapakGIS.com, edisi Juli 2026 (EPSG:4326)</dd>
+        <dt>Data padi</dt><dd>BPS Provinsi Jawa Tengah, tabel luas panen, produksi, dan produktivitas padi 2025</dd>
+        <dt>Perangkat</dt><dd>QGIS dan qgis2web</dd>
+      </dl>
+    </div>
+  </div>
+  <h3 style="margin-top:2em">Pembuat</h3>
+  <p>Dipo Trista Elmunbaits, NPM 24670066, kelas 5B. Project mata kuliah Sistem Informasi Geografis.</p>
+</div></section>
+
+<section class="page" id="data" hidden><div class="wrap">
+  <h2>Data produksi padi 2025</h2>
+  <p>Klik judul kolom untuk mengurutkan. Sumber: BPS Provinsi Jawa Tengah.</p>
+  <div class="top" id="top10"><h3>Sepuluh kabupaten dengan produksi tertinggi</h3></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari kabupaten/kota" aria-label="Cari kabupaten/kota">
+    <select id="jenis" aria-label="Filter jenis wilayah"><option value="">Semua wilayah</option><option>Kabupaten</option><option>Kota</option></select>
+    <button class="btn" id="dl" type="button">Unduh CSV</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr id="hd"></tr></thead><tbody id="tb"></tbody>
+    <tfoot><tr><td>Total provinsi (BPS)</td><td></td><td></td><td>1.674.994</td><td>9.304.063</td><td>55,55</td><td>100,00</td></tr></tfoot>
+  </table></div>
+  <p class="cap" style="margin-top:10px" id="cnt"></p>
+</div></section>
+
+<section class="page" id="peta" hidden><div class="wrap">
+  <h2>Peta digital</h2>
+  <p>Peta interaktif hasil ekspor QGIS. Klik wilayah untuk melihat angkanya.</p>
+  <iframe class="map" id="mapf" src="peta/index.html" title="Peta produksi padi Jawa Tengah 2025" loading="lazy"></iframe>
+  <p class="cap" style="margin-top:8px"><a href="peta/index.html" target="_blank" rel="noopener">Buka peta di tab baru</a></p>
+  <details>
+    <summary>Cara memasang peta dari QGIS</summary>
+    <ol class="steps" style="margin-top:12px">
+      <li>Di QGIS, pasang plugin: Plugins → Manage and Install Plugins → cari <code>qgis2web</code> → Install.</li>
+      <li>Pastikan layer batas Jawa Tengah sudah di-join dan diwarnai (Graduated).</li>
+      <li>Buka Web → qgis2web → Create web map.</li>
+      <li>Tab Layers and Groups: centang layer, lalu atur kolom yang tampil di popup (nama wilayah, produksi, luas panen, produktivitas).</li>
+      <li>Tab Appearance: pilih peta dasar dan aktifkan legenda. Di bagian Export to, pilih folder tujuan dan format <b>Leaflet</b>.</li>
+      <li>Klik Export. Salin <b>seluruh isi</b> folder hasil ekspor ke folder <code>peta/</code> di samping file ini, sehingga ada <code>peta/index.html</code>.</li>
+    </ol>
+    <p class="cap">Struktur akhir: <code>index.html</code> dan folder <code>peta/</code> (berisi <code>index.html</code>, <code>data/</code>, <code>js/</code>, <code>css/</code>).</p>
+  </details>
+</div></section>
+</main>
+
+<footer><div class="wrap">Data: BPS Provinsi Jawa Tengah 2025. Batas wilayah: LapakGIS.com. Dibuat oleh Dipo Trista Elmunbaits (24670066, 5B) dengan QGIS.</div></footer>
+
+<script>
+const D=[["Cilacap",125882,758569,60.26],["Banyumas",51735,278014,53.74],["Purbalingga",26909,142111,52.81],["Banjarnegara",18004,98177,54.53],["Kebumen",75456,412353,54.65],["Purworejo",55815,310539,55.64],["Wonosobo",12351,61519,49.81],["Magelang",32669,164523,50.36],["Boyolali",44501,245267,55.12],["Klaten",61841,329137,53.22],["Sukoharjo",43504,290643,66.81],["Wonogiri",68762,359542,52.29],["Karanganyar",43965,259006,58.91],["Sragen",104924,690388,65.80],["Grobogan",121944,724004,59.37],["Blora",104159,526724,50.57],["Rembang",35365,176533,49.92],["Pati",109861,604967,55.07],["Kudus",31799,174914,55.01],["Jepara",42954,214441,49.92],["Demak",108736,634373,58.34],["Semarang",28539,159547,55.91],["Temanggung",9388,55050,58.64],["Kendal",31432,170759,54.33],["Batang",23441,120335,51.33],["Pekalongan",35481,177242,49.95],["Pemalang",70445,373677,53.05],["Tegal",62480,309316,49.51],["Brebes",87615,453077,51.71],["Kota Magelang",101,491,48.76],["Kota Surakarta",42,248,58.29],["Kota Salatiga",704,4257,60.50],["Kota Semarang",2671,14996,56.15],["Kota Pekalongan",1227,7750,63.14],["Kota Tegal",292,1576,53.94]];
+const T=9304063, fmt=n=>n.toLocaleString("id-ID"), pf=v=>v.toFixed(2).replace(".",",");
+const R=D.map(r=>({n:r[0],l:r[1],p:r[2],v:r[3],k:r[0].startsWith("Kota ")?"Kota":"Kabupaten",s:r[2]/T*100}));
+const byP=[...R].sort((a,b)=>b.p-a.p); byP.forEach((r,i)=>r.rank=i+1);
+const $=id=>document.getElementById(id);
+
+// Beranda
+$("hProd").textContent=fmt(T); $("hLuas").textContent=fmt(1674994);
+$("hTop").textContent=byP.slice(0,5).reduce((s,r)=>s+r.s,0).toFixed(1).replace(".",",")+"%";
+const mx=byP[0].p;
+$("bars").innerHTML=byP.map(r=>`<i class="${r.k==="Kota"?"k":r.rank<=5?"t5":r.rank<=15?"m":""}" style="height:${Math.max(r.p/mx*100,1.2)}%" title="${r.n}: ${fmt(r.p)} ton"></i>`).join("");
+
+// Data
+$("top10").insertAdjacentHTML("beforeend",byP.slice(0,10).map(r=>`<div class="row ${r.rank<=5?"t5":""}"><span>${r.n}</span><b style="width:${r.p/mx*100}%"></b><span>${fmt(r.p)}</span></div>`).join(""));
+const cols=[["n","Kabupaten/Kota"],["k","Jenis"],["rank","Peringkat"],["l","Luas panen (ha)"],["p","Produksi (ton)"],["v","Produktivitas (ku/ha)"],["s","Porsi (%)"]];
+let sk="p",dir=-1;
+function head(){$("hd").innerHTML=cols.map(c=>`<th data-k="${c[0]}" class="${c[0]===sk?"s"+(dir>0?" a":""):""}" tabindex="0">${c[1]}</th>`).join("");
+  document.querySelectorAll("#hd th").forEach(th=>{const go=()=>{const k=th.dataset.k;if(k===sk)dir=-dir;else{sk=k;dir=(k==="n"||k==="k"||k==="rank")?1:-1}head();draw()};th.onclick=go;th.onkeydown=e=>{if(e.key==="Enter")go()}})}
+function draw(){
+  const q=$("q").value.toLowerCase(),j=$("jenis").value;
+  const rows=R.filter(r=>r.n.toLowerCase().includes(q)&&(!j||r.k===j)).sort((a,b)=>(typeof a[sk]==="string"?a[sk].localeCompare(b[sk]):a[sk]-b[sk])*dir);
+  $("tb").innerHTML=rows.map(r=>`<tr><td>${r.n}</td><td>${r.k}</td><td>${r.rank}</td><td>${fmt(r.l)}</td><td>${fmt(r.p)}</td><td>${pf(r.v)}</td><td>${pf(r.s)}</td></tr>`).join("");
+  $("cnt").textContent=`Menampilkan ${rows.length} dari ${R.length} wilayah.`;
+}
+// tfoot columns: nama, jenis kosong, peringkat kosong, ...
+$("q").oninput=draw; $("jenis").onchange=draw;
+$("dl").onclick=()=>{const csv="WADMKK,luas_panen_ha,produksi_ton,produktivitas_kuha\n"+D.map(r=>r.join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="produksi_padi_jateng_2025.csv";a.click()};
+head();draw();
+
+// Router
+function route(){const ids=["beranda","tentang","data","peta"];let h=(location.hash||"#beranda").slice(1);if(!ids.includes(h))h="beranda";
+  ids.forEach(i=>$(i).hidden=i!==h);
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+  window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>

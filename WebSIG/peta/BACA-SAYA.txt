@@ -1,0 +1,3 @@
+Letakkan seluruh isi folder hasil ekspor qgis2web (Leaflet) di sini,
+sehingga ada file peta/index.html, folder data/, js/, css/, dst.
+Setelah itu hapus file BACA-SAYA.txt ini.
